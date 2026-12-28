@@ -8,11 +8,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>RingSide — Benchmarking and Learning Humanoid Boxing Beyond Win Rate</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=5">
-<script defer src="site.js?v=6"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="site.js?v=7"></script>
 </head>
 <body id="top">
-<header><nav><a class="brand" href="#top"><img alt="" src="mark.svg">RingSide</a><a href="#replays">Hardware</a><a href="#simulation">Simulation</a><a href="#tracking">Tracking</a><a href="#benchmark">Benchmark</a><a href="#baselines">Baselines</a><a href="#results">Results</a><a href="#method">RingCraft</a></nav></header>
+<header><nav><a class="brand" href="#top"><img alt="" src="mark.svg">RingSide</a><a href="#replays">Hardware</a><a href="#simulation">Simulation</a><a href="#tracking">Tracking</a><a href="#benchmark">Benchmark</a><a href="#baselines">Results</a><a href="#cases">Case studies</a><a href="#method">RingCraft</a></nav></header>
 <main>
 <div class="cover">
 <div class="hero">
@@ -20,7 +20,7 @@
 <div class="label">Anonymous submission</div>
 <h1>RingSide</h1>
 <h2>Benchmarking and Learning Humanoid Boxing Beyond Win Rate</h2>
-<div class="actions"><a href="#replays" class="primary"><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path fill="currentColor" d="M1 0v14l12-7Z"/></svg>Watch bouts</a><a href="#results">View results <span>↓</span></a></div>
+<div class="actions"><a href="#replays" class="primary"><svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path fill="currentColor" d="M1 0v14l12-7Z"/></svg>Watch bouts</a><a href="#baselines">View results <span>↓</span></a></div>
 </div>
 <img class="scene" src="./bout.png" alt="Two simulated A3 humanoids exchanging punches in the ring">
 </div></div>
@@ -101,38 +101,69 @@
 <h3 class="roster">Supported robot models</h3><div id="robots"></div>
 </section>
 <section id="baselines">
-<div class="label">05 / Baselines</div>
-<h2>Head-to-head and across styles</h2>
-<p>Choose a baseline to compare its 64 direct bouts against RingCraft with its performance against four fixed styles.</p>
-<div id="systems" role="group" aria-label="Baseline"></div>
-<div class="comparisons">
-<div class="directPanel">
-<h3 id="duel"></h3>
-<div class="duelStats"><b id="percent"></b><div><strong id="record"></strong><small>Baseline win rate against RingCraft</small></div></div>
-<div class="corners"><span id="bWins"></span><span>RingCraft win</span><span>Fall</span></div>
-<div id="outcomes" role="group" aria-label="Individual bout results"></div>
-<div id="outcome" aria-live="polite"></div>
-<p class="note">Select a cell to inspect one bout. Both rows use the same 32 layouts, with the baseline starting on opposite sides.</p>
-</div>
-<div class="stylePanel">
-<h3>Scores against fixed opponents</h3>
-<table class="styleTable" aria-label="Mean scores and falls over the evaluation panel">
-<thead><tr><th>Style</th><th id="challenger"></th><th>RingCraft</th></tr></thead>
-<tbody id="styleRows"></tbody>
-</table>
-<p class="note">Each style score averages 64 seats. A score of 50 is even. Falls include all 320 seats, including self-play.</p>
-</div>
-</div>
-<a href="bouts.csv" download>Download all 384 direct bouts ↓</a>
+<div class="label" id="results">05 / Main results · Table III</div>
+<h2>What does a win leave out?</h2>
+<p class="takeaway">HoloBoxing wins 85.94% of decisive bouts against RingCraft on G1-29. Across the full evaluation, it falls in 14.38% of seats. RingCraft falls in 0.31%.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Main results, scroll horizontally to view all metrics">
+<table class="panel" aria-label="Paper results for systems, action spaces and low-level trackers" aria-describedby="tableLegend">
+<thead><tr><th scope="col" rowspan="2">Controller</th><th scope="col" rowspan="2">Model</th><th scope="col">Diversity</th><th scope="col">Robustness</th><th scope="colgroup" colspan="3">Deployability</th><th scope="col">Direct win</th></tr>
+<tr><th scope="col">D ↑</th><th scope="col">R ↑</th><th scope="col">Sensing</th><th scope="col">P ↑</th><th scope="col">F (%) ↓</th><th scope="col">vs. RingCraft (%)</th></tr></thead><tbody><tr class="part"><th colspan="8" scope="rowgroup"><div><span>A</span>Boxing systems · RQ1<small>Which controllers combine diverse strikes with stable physical execution?</small></div></th></tr>
+<tr><th scope="row">NCP</th><td>Avatar</td><td>80.40</td><td>66.01</td><td>Full state, force</td><td>n.a.</td><td>4.38</td><td>—</td></tr>
+<tr><th scope="row">SMPLOlympics/<wbr>PULSE</th><td>Avatar</td><td>53.76</td><td>25.74</td><td>Full state, force</td><td>n.a.</td><td>16.25</td><td>—</td></tr>
+<tr><th scope="row">GGSD</th><td>G1-23</td><td>80.34</td><td>47.98</td><td>Full state, clock, health</td><td>10.43</td><td>26.56</td><td>43.75</td></tr>
+<tr><th scope="row">HoloBoxing</th><td>G1-29</td><td><strong>84.50</strong></td><td><strong>75.78</strong></td><td>Pose, velocity, clock, score</td><td>26.88</td><td>14.38</td><td>85.94</td></tr>
+<tr><th scope="row">RoboStriker</th><td>G1-29</td><td>45.03</td><td>36.77</td><td>Pose</td><td>65.79</td><td>49.06</td><td>34.38</td></tr>
+<tr class="ours"><th scope="row">RingCraft</th><td>G1-29</td><td>84.06</td><td>61.97</td><td>Pose</td><td><strong>79.44</strong></td><td><strong>0.31</strong></td><td>—</td></tr>
+</tbody><tbody><tr class="part"><th colspan="8" scope="rowgroup"><div><span>B</span>Action space on A3 · RQ2<small>Compare latent actions with semantic motions on the same robot, motion library and arena.</small></div></th></tr>
+<tr><th scope="row">AMP-Regularized Latent</th><td>A3</td><td>62.13</td><td>48.08</td><td>Pose</td><td>27.01</td><td>38.13</td><td>76.56</td></tr>
+<tr class="ours"><th scope="row">RingCraft (Semantic Motion)</th><td>A3</td><td><strong>73.10</strong></td><td><strong>71.06</strong></td><td>Pose</td><td><strong>60.62</strong></td><td><strong>0.00</strong></td><td>—</td></tr>
+</tbody><tbody><tr class="part"><th colspan="8" scope="rowgroup"><div><span>C</span>Low-level tracker on A3 · RQ3<small>The high-level RingCraft policy stays fixed. We vary the tracker and the Seam Adapter.</small></div></th></tr>
+<tr><th scope="row">RingCraft + SuperMimic</th><td>A3</td><td>72.80</td><td><strong>74.42</strong></td><td>Pose</td><td>41.75</td><td>1.56</td><td>75.00</td></tr>
+<tr><th scope="row">RingCraft + ScaleBFM</th><td>A3</td><td>69.34</td><td>67.03</td><td>Pose</td><td>50.90</td><td><strong>0.00</strong></td><td>56.25</td></tr>
+<tr class="ours"><th scope="row">RingCraft (Seam Adapter)</th><td>A3</td><td><strong>73.10</strong></td><td>71.06</td><td>Pose</td><td><strong>60.62</strong></td><td><strong>0.00</strong></td><td>—</td></tr>
+</tbody></table></div>
+<div class="key" id="tableLegend"><span>RingCraft reference</span><b>Best in group</b><span>↑ Higher is better</span><span>↓ Lower is better</span></div>
+<p class="note">D measures strike diversity, R robustness, P physical deployability and F fall rate. Pose includes onboard proprioception and external pose tracking. P does not apply to avatars.</p>
+<p class="note">Direct win excludes draws. The reference is RingCraft on G1-29 in A and RingCraft with the Seam Adapter on A3 in B and C. A dash marks an unreported or reference value.</p>
+<div class="downloads"><a href="results.csv" download>Full table ↓</a><a href="bouts.csv" download>384 direct bouts ↓</a><a href="#cases">Explore falls by opponent →</a></div>
 </section>
-<section id="results">
-<div class="label">06 / Results</div><h2>What does a win leave out?</h2>
-<p>HoloBoxing won 85.94% of decisive bouts against RingCraft on G1-29. Across the broader evaluation, it fell in 14.38% of seats, compared with 0.31% for RingCraft.</p>
-<div id="tabs"></div>
-<div class="scroll" tabindex="0" role="region" aria-label="Comparison results"><table><thead><tr><th>Controller</th><th>Model</th><th>D ↑</th><th>R ↑</th><th>Sensing</th><th>P ↑</th><th>F (%) ↓</th><th>Direct win (%)</th></tr></thead><tbody></tbody></table></div>
-<p class="note" id="caption" aria-live="polite"></p>
-<a href="results.csv" download>Download all results ↓</a>
+<section id="cases">
+<div class="label">06 / Case studies</div>
+<h2>What does self-play miss?</h2>
+<p class="takeaway">A controller can stay upright for 40 seconds against a copy of itself and fall when a frozen opponent changes the pace.</p>
+<a class="supercut" href="fall-highlights.mp4">▶ &nbsp; Watch all three falls · 17 s</a>
+<div id="pairPicker" role="group" aria-label="Choose a controller and evaluator"></div>
+<div id="pairSummary" aria-live="polite" aria-atomic="true">
+<h3 id="pairHeading"></h3>
+<p id="pairStory"></p>
+</div>
+<div class="pairView">
+<article>
+<h3><span>Self-play</span><small id="selfEnd"></small></h3>
+<video muted playsinline controls preload="metadata"></video>
+</article>
+<article>
+<h3><span id="foe"></span><small id="foeEnd"></small></h3>
+<video muted playsinline controls preload="metadata"></video>
+</article>
+</div>
+<div class="pairTools">
+<button id="pairPlay" type="button">Play both</button>
+<button id="toFall" type="button">Jump to 3 s before fall</button>
+<button id="slow" type="button" aria-pressed="false">0.5× speed</button>
+<button id="rewind" type="button">Restart</button>
+<small id="viewInfo"></small>
+</div>
+<p class="note" id="origin"></p>
+<div class="fallReport">
+<div class="reportHeading"><h3>Cumulative falls in the evaluation</h3><small>64 evaluated seats per condition</small></div>
+<div class="byTime"><label for="cutoff">Elapsed time</label><input type="range" id="cutoff" min="0" max="40" value="40" step="1"><output for="cutoff" id="elapsed">40 s</output></div>
+<div id="fallBars"></div>
+<p class="note">Each self-play bout contributes both seats. Against a frozen opponent, the controller starts on each side of 32 layouts. Only the four frozen opponents contribute to robustness.</p>
+</div>
+<div class="downloads"><a href="falls.csv" download>Fall rates by opponent ↓</a><a href="fall-seats.csv" download>640 evaluation seats ↓</a><a href="examples.csv" download>Replay details ↓</a></div>
 </section>
+
 <section id="method">
 <div class="label">07 / Controller</div><h2>RingCraft</h2>
 <p>At 10 Hz, RingCraft chooses a boxing skill, a 3D wrist target and a heading. A motion matcher gives extra weight to leg pose so the next clip fits the current stance. A 50 Hz ScaleBFM tracker learns to smooth the transitions between clips.</p>

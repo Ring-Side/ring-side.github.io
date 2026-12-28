@@ -1,0 +1,7 @@
+file,source,controller,model,opponent,seed,layout,seat,end_seconds,fall,other_fall,hold_seconds,video_frames,strike_paths,clean_hits,D
+a3-amp-22-pair.mp4,new visualization run,AMP-Latent,A3,Self-play,7001,22,A,40.0,0,0,0.0,1000,23,40,70.51035693399326
+a3-amp-22-guard-hold.mp4,new visualization run,AMP-Latent,A3,Guard,7001,22,A,11.1,1,0,1.6,318,7,8,52.292169578368195
+a3-amp-pair.mp4,new visualization run,AMP-Latent,A3,Self-play,7001,7,A,40.0,0,0,0.0,1000,31,40,69.92311597015174
+a3-amp-guard-hold.mp4,new visualization run,AMP-Latent,A3,Guard,7001,7,A,9.02,1,0,1.6,266,3,7,37.44161870904322
+g1-striker-pair.mp4,new visualization run,RoboStriker,G1-29,Self-play,7001,19,A,40.0,0,0,0.0,1000,12,3,65.6937469954356
+g1-striker-advance-hold.mp4,new visualization run,RoboStriker,G1-29,Advance,7001,19,A,9.36,1,0,1.6,274,3,1,45.054746832295514

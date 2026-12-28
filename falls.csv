@@ -1,0 +1,11 @@
+controller,model,opponent,falls,seats,fall_percent
+AMP-Latent,A3,Self-play,6,64,9.38
+AMP-Latent,A3,Guard,40,64,62.50
+AMP-Latent,A3,Balanced,18,64,28.13
+AMP-Latent,A3,Advance,36,64,56.25
+AMP-Latent,A3,Evade,22,64,34.38
+RoboStriker,G1-29,Self-play,28,64,43.75
+RoboStriker,G1-29,Guard,20,64,31.25
+RoboStriker,G1-29,Balanced,34,64,53.13
+RoboStriker,G1-29,Advance,47,64,73.44
+RoboStriker,G1-29,Evade,28,64,43.75
