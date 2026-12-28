@@ -1,0 +1,20 @@
+{
+  "version": "ringside-ring-local-v1",
+  "force_tiers_n": [200, 700],
+  "guard_threshold_n": 40,
+  "minimum_approach_speed_mps": 0.2,
+  "control_distance_m": 0.25,
+  "aggression_distance_m": 0.1,
+  "aggression_frames": 25,
+  "score_hz": 50,
+  "physics_hz": 200,
+  "weights": {
+    "clean_punching": 0.65,
+    "effective_aggression": 0.15,
+    "ring_control": 0.10,
+    "defense": 0.10
+  },
+  "missing_criterion": "omit_without_rescaling",
+  "origin": "arena_center",
+  "diversity": "1218-attack-hand-v3"
+}

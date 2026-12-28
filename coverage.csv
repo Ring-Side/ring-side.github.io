@@ -1,0 +1,17 @@
+encoder,scope,sample,mean_pct,sd_pp
+Stage-2,all,Reference,97.855,0.085513
+Stage-2,all,RingCraft,73.8,0.961119
+Stage-2,all,AMP-Latent,54.025,2.018895
+Stage-2,all,Gap,19.775,1.084407
+Stage-2,strike,Reference,97.88,0.31295
+Stage-2,strike,RingCraft,76.8,0.537936
+Stage-2,strike,AMP-Latent,70.915,1.277522
+Stage-2,strike,Gap,5.885,1.515297
+ScaleBFM,all,Reference,98.765,0.17011
+ScaleBFM,all,RingCraft,21.015,0.777938
+ScaleBFM,all,AMP-Latent,7.21,0.394731
+ScaleBFM,all,Gap,13.805,1.070835
+ScaleBFM,strike,Reference,98.975,0.110397
+ScaleBFM,strike,RingCraft,18.215,1.14149
+ScaleBFM,strike,AMP-Latent,3.79,0.417058
+ScaleBFM,strike,Gap,14.425,1.127636

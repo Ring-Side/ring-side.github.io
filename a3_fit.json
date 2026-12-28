@@ -1,0 +1,302 @@
+{
+  "rules": {
+    "schema": "physical_hit_regions_v1",
+    "geometry_margin_m": 0.005,
+    "contact_point_margin_m": 0.02,
+    "force_balance_absolute_n": 2.0,
+    "force_balance_relative": 0.05,
+    "contact_release_n": 40.0,
+    "quiet_physics_steps": 8,
+    "count_threshold_n": 200.0,
+    "labels": [
+      "none",
+      "head",
+      "torso",
+      "ambiguous",
+      "unlocalized",
+      "force_mismatch"
+    ],
+    "robots": {
+      "a3": {
+        "source": "a3_bfm_glove26 USD collision bounds in rigid-body frames; glove visual mesh is not the collision shape",
+        "fist_center": [
+          0.1126745,
+          0.0,
+          0.0
+        ],
+        "fist_radius": 0.086,
+        "regions": [
+          {
+            "name": "head",
+            "body": "head_pitch_Link",
+            "sensor_channel": 1,
+            "lower": [
+              -0.081804,
+              -0.100002,
+              -0.103913
+            ],
+            "upper": [
+              0.119457,
+              0.101258,
+              0.141277
+            ]
+          },
+          {
+            "name": "torso",
+            "body": "torso_Link",
+            "sensor_channel": 0,
+            "lower": [
+              -0.085001,
+              -0.125001,
+              -0.035001
+            ],
+            "upper": [
+              0.152001,
+              0.126001,
+              0.295001
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "seed": 7001,
+  "seats": [
+    "a3",
+    "a3"
+  ],
+  "num_envs": 32,
+  "seconds": 40.0,
+  "dt": 0.005,
+  "decimation": 4,
+  "ring_half_extent_m": 3.0,
+  "card_origin": "physics.scene.env_origins",
+  "version": "a3_fit_referee_v1",
+  "orders": [
+    "AB",
+    "BA"
+  ],
+  "first_bout_only": true,
+  "force_tiers_N": [
+    200,
+    700
+  ],
+  "point_weights": {
+    "head": 2,
+    "torso": 1
+  },
+  "minimum_approach_mps": 0.2,
+  "approach_steps": 20,
+  "endpoint_grace_control_frames": 3,
+  "target_shape_method": "closest absolute signed surface gap in measured rigid-body channel; no native shape ID",
+  "additional_surfaces": [
+    "upper_chest_front",
+    "upper_chest_back",
+    "contact_face"
+  ],
+  "veto": [
+    "contact_neck",
+    "contact_rear_sensor"
+  ],
+  "requires_same_capsule": true,
+  "scorecard_root_coordinates": "world minus per-arena origin",
+  "shapes": {
+    "torso_collision1_front": {
+      "body": "torso_Link",
+      "endpoints": [
+        [
+          0.07999999579874845,
+          -0.0700000002980232,
+          0.019999999552965164
+        ],
+        [
+          0.08000000062497287,
+          0.07100000232458112,
+          0.019999999552965164
+        ]
+      ],
+      "radius": 0.054999999701976776
+    },
+    "torso_collision1_back": {
+      "body": "torso_Link",
+      "endpoints": [
+        [
+          -0.030000001742559963,
+          -0.0700000002980232,
+          0.019999999552965164
+        ],
+        [
+          -0.02999999691633553,
+          0.07100000232458112,
+          0.019999999552965164
+        ]
+      ],
+      "radius": 0.054999999701976776
+    },
+    "torso_collision2_front": {
+      "body": "torso_Link",
+      "endpoints": [
+        [
+          0.08399999645439954,
+          -0.0700000002980232,
+          0.12999999523162842
+        ],
+        [
+          0.08400000128062396,
+          0.07100000232458112,
+          0.12999999523162842
+        ]
+      ],
+      "radius": 0.054999999701976776
+    },
+    "torso_collision2_back": {
+      "body": "torso_Link",
+      "endpoints": [
+        [
+          -0.030000001742559963,
+          -0.0700000002980232,
+          0.12999999523162842
+        ],
+        [
+          -0.02999999691633553,
+          0.07100000232458112,
+          0.12999999523162842
+        ]
+      ],
+      "radius": 0.054999999701976776
+    },
+    "torso_collision3_front": {
+      "body": "torso_Link",
+      "endpoints": [
+        [
+          0.09700000044791074,
+          -0.0700000002980232,
+          0.23999999463558197
+        ],
+        [
+          0.09700000527413516,
+          0.07100000232458112,
+          0.23999999463558197
+        ]
+      ],
+      "radius": 0.054999999701976776
+    },
+    "torso_collision3_back": {
+      "body": "torso_Link",
+      "endpoints": [
+        [
+          -0.030000001742559963,
+          -0.0700000002980232,
+          0.23999999463558197
+        ],
+        [
+          -0.02999999691633553,
+          0.07100000232458112,
+          0.23999999463558197
+        ]
+      ],
+      "radius": 0.054999999701976776
+    },
+    "upper_chest_front": {
+      "body": "torso_Link",
+      "endpoints": [
+        [
+          0.066,
+          -0.0635,
+          0.318
+        ],
+        [
+          0.066,
+          0.0645,
+          0.318
+        ]
+      ],
+      "radius": 0.061
+    },
+    "upper_chest_back": {
+      "body": "torso_Link",
+      "endpoints": [
+        [
+          -0.012,
+          -0.0635,
+          0.315
+        ],
+        [
+          -0.012,
+          0.0645,
+          0.315
+        ]
+      ],
+      "radius": 0.053
+    },
+    "head_collision": {
+      "body": "head_pitch_Link",
+      "endpoints": [
+        [
+          0.018826400109332998,
+          0.0006281579844653606,
+          -0.003282699733972539
+        ],
+        [
+          0.018826401612955134,
+          0.0006281579844653606,
+          0.040646199136972413
+        ]
+      ],
+      "radius": 0.10062959790229797
+    },
+    "contact_neck": {
+      "body": "head_pitch_Link",
+      "endpoints": [
+        [
+          0.0006999993175268171,
+          0.0,
+          -0.08159097385406493
+        ],
+        [
+          0.0006999993175268171,
+          0.0,
+          -0.05159097385406493
+        ]
+      ],
+      "radius": 0.054
+    },
+    "contact_rear_sensor": {
+      "body": "head_pitch_Link",
+      "endpoints": [
+        [
+          -0.033300000682473185,
+          0.0,
+          0.01040902614593505
+        ],
+        [
+          -0.033300000682473185,
+          0.0,
+          0.05340902614593505
+        ]
+      ],
+      "radius": 0.056
+    },
+    "contact_face": {
+      "body": "head_pitch_Link",
+      "endpoints": [
+        [
+          0.05869999931752681,
+          0.0,
+          -0.04259097385406493
+        ],
+        [
+          0.05869999931752681,
+          0.0,
+          0.03140902614593507
+        ]
+      ],
+      "radius": 0.066
+    }
+  },
+  "base_sha256": "88631c2febdf17f9484d6dfd9a301a61e84938440866c0f5c9b3bd990e45f7ea",
+  "layers": {
+    "chest.usda": "9afe9ba5a92db65b4682f9cfd68fca5d38c1ec50bf8672644a8b71752f3c8210",
+    "fit.usda": "072fc5a8811b7426eaab761f5c590b6cca961c2d9a86c8eded228801e2854ecc"
+  }
+}

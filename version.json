@@ -1,0 +1,24 @@
+{
+  "a3": "a3_fit_referee_v1",
+  "scorecard": "ringside-ring-local-v1",
+  "source": "first bout",
+  "seed": 7001,
+  "panel_seats_per_system": 320,
+  "opponent_seats_per_system": 256,
+  "mirror_seats_per_system": 64,
+  "direct_bouts_per_pair": 64,
+  "coverage": {
+    "scope": "all",
+    "samples": 4000,
+    "draws": 5,
+    "k": 5,
+    "comparison": "strict",
+    "radius_factor": 1
+  },
+  "release": {
+    "RingSide-Arena.zip": "318383d5dd3fb91f397d7a04c515f168e3f53a296bae03486fd70db473474cff",
+    "RingSide-CPU.zip": "cc913baae6b1000baec8678dedeb5b3091208957ae115eb6447dd7c98398fd94",
+    "RingSide-source.zip": "f57dee346bf9fa4ad717e290914e38b2f5b5854d971e93e18206942cd78ab40c",
+    "RingSide.html": "db31c675a48ad52115e73524f4aa2b0d84aec5b66fcd8b245d82b56001e434a1"
+  }
+}

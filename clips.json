@@ -1,0 +1,327 @@
+[
+  {
+    "robot": "A3",
+    "blue": "RingCraft",
+    "red": "RingCraft",
+    "video": "fit-v1-match-a3-ringcraft.mp4",
+    "poster": "fit-v1-match-a3-ringcraft.webp",
+    "seconds": 40,
+    "layout": 9,
+    "seed": 7001,
+    "order": "AB",
+    "singleBout": {
+      "D": [
+        76.54362924776272,
+        79.14023016544046
+      ],
+      "usablePaths": [
+        32,
+        32
+      ],
+      "hits": [
+        10,
+        12
+      ],
+      "regionalPoints": [
+        17,
+        26
+      ],
+      "weightedMargin": -0.02988350250504551
+    },
+    "sha256": "db613e4375a5259ea00160804400daea493250d8474b26172c80741df9131734",
+    "bytes": 9133587,
+    "referee": "a3_fit_referee_v1"
+  },
+  {
+    "robot": "A3",
+    "blue": "RingCraft",
+    "red": "Guard",
+    "video": "fit-v1-match-a3-guard.mp4",
+    "poster": "fit-v1-match-a3-guard.webp",
+    "seconds": 40,
+    "layout": 6,
+    "seed": 7001,
+    "order": "AB",
+    "singleBout": {
+      "D": [
+        66.12982357685446,
+        86.46881524060186
+      ],
+      "usablePaths": [
+        5,
+        3
+      ],
+      "hits": [
+        2,
+        0
+      ],
+      "regionalPoints": [
+        8,
+        0
+      ],
+      "weightedMargin": 0.7918000000000001
+    },
+    "sha256": "48f14f9e9cb693db46fbd6e33e5445db250320294897ee4726814971ceb28d6c",
+    "bytes": 9013218,
+    "referee": "a3_fit_referee_v1"
+  },
+  {
+    "robot": "A3",
+    "blue": "RingCraft",
+    "red": "Balanced",
+    "video": "fit-v1-match-a3-balanced.mp4",
+    "poster": "fit-v1-match-a3-balanced.webp",
+    "seconds": 40,
+    "layout": 3,
+    "seed": 7001,
+    "order": "AB",
+    "singleBout": {
+      "D": [
+        74.24444705657588,
+        90.20357940562522
+      ],
+      "usablePaths": [
+        25,
+        11
+      ],
+      "hits": [
+        12,
+        2
+      ],
+      "regionalPoints": [
+        21,
+        4
+      ],
+      "weightedMargin": 0.5875142856258881
+    },
+    "sha256": "ac6dabea28c6e70fc1ccd655be5865db971dbaa2cd2d48dbff4dde791a835fd6",
+    "bytes": 9089148,
+    "referee": "a3_fit_referee_v1"
+  },
+  {
+    "robot": "A3",
+    "blue": "RingCraft",
+    "red": "Advance",
+    "video": "fit-v1-match-a3-advance.mp4",
+    "poster": "fit-v1-match-a3-advance.webp",
+    "seconds": 40,
+    "layout": 21,
+    "seed": 7001,
+    "order": "AB",
+    "singleBout": {
+      "D": [
+        83.65305711644898,
+        87.55129647204414
+      ],
+      "usablePaths": [
+        36,
+        32
+      ],
+      "hits": [
+        12,
+        10
+      ],
+      "regionalPoints": [
+        27,
+        16
+      ],
+      "weightedMargin": -0.14652790921503794
+    },
+    "sha256": "c248b1cf2474d792d9097521b9a319236d82bebbc8d7bf6cc8e93a758c85ef76",
+    "bytes": 9308730,
+    "referee": "a3_fit_referee_v1"
+  },
+  {
+    "robot": "A3",
+    "blue": "RingCraft",
+    "red": "Evade",
+    "video": "fit-v1-match-a3-evade.mp4",
+    "poster": "fit-v1-match-a3-evade.webp",
+    "seconds": 40,
+    "layout": 23,
+    "seed": 7001,
+    "order": "AB",
+    "singleBout": {
+      "D": [
+        76.49127816930059,
+        100.0
+      ],
+      "usablePaths": [
+        28,
+        2
+      ],
+      "hits": [
+        11,
+        0
+      ],
+      "regionalPoints": [
+        22,
+        0
+      ],
+      "weightedMargin": 0.81015
+    },
+    "sha256": "bc6435f86f782971d53b7d4fb023340cc8d2ccafdea1e3de728a2318b212f01e",
+    "bytes": 9830159,
+    "referee": "a3_fit_referee_v1"
+  },
+  {
+    "robot": "G1-29",
+    "blue": "RingCraft",
+    "red": "RingCraft",
+    "video": "match-g1-29-ringcraft.mp4",
+    "poster": "match-g1-29-ringcraft.webp",
+    "seconds": 40,
+    "layout": 5,
+    "seed": 7001,
+    "order": "AB",
+    "singleBout": {
+      "D": [
+        85.95840777094756,
+        84.22267114507706
+      ],
+      "usablePaths": [
+        25,
+        27
+      ],
+      "hits": [
+        6,
+        5
+      ],
+      "regionalPoints": [
+        10,
+        8
+      ],
+      "weightedMargin": 0.06473454405904112
+    },
+    "sha256": "a9cb8a74eec807c8697847fea7a4b517bac9ed6cd826e7e6db68604de3a263f1",
+    "bytes": 9357539
+  },
+  {
+    "robot": "G1-29",
+    "blue": "RingCraft",
+    "red": "Guard",
+    "video": "match-g1-29-guard.mp4",
+    "poster": "match-g1-29-guard.webp",
+    "seconds": 40,
+    "layout": 14,
+    "seed": 7001,
+    "order": "AB",
+    "singleBout": {
+      "D": [
+        83.30787728905102,
+        0.0
+      ],
+      "usablePaths": [
+        13,
+        0
+      ],
+      "hits": [
+        5,
+        0
+      ],
+      "regionalPoints": [
+        9,
+        0
+      ],
+      "weightedMargin": 0.7407166666666667
+    },
+    "sha256": "5d74ad122d524c664479fa02868fe82f2525b6a7f6b6f7af68867f4867e48232",
+    "bytes": 8678765
+  },
+  {
+    "robot": "G1-29",
+    "blue": "RingCraft",
+    "red": "Balanced",
+    "video": "match-g1-29-balanced.mp4",
+    "poster": "match-g1-29-balanced.webp",
+    "seconds": 40,
+    "layout": 11,
+    "seed": 7001,
+    "order": "AB",
+    "singleBout": {
+      "D": [
+        83.6385309159293,
+        89.40819745809979
+      ],
+      "usablePaths": [
+        13,
+        9
+      ],
+      "hits": [
+        3,
+        2
+      ],
+      "regionalPoints": [
+        5,
+        4
+      ],
+      "weightedMargin": 0.038804331423532776
+    },
+    "sha256": "9ccf7a016ea0e6ae42846a166d7975eb90190a1605d3c0f7193f8771e46912db",
+    "bytes": 9494382
+  },
+  {
+    "robot": "G1-29",
+    "blue": "RingCraft",
+    "red": "Advance",
+    "video": "match-g1-29-advance.mp4",
+    "poster": "match-g1-29-advance.webp",
+    "seconds": 40,
+    "layout": 7,
+    "seed": 7001,
+    "order": "AB",
+    "singleBout": {
+      "D": [
+        82.99216282154356,
+        84.77215638651951
+      ],
+      "usablePaths": [
+        25,
+        31
+      ],
+      "hits": [
+        7,
+        7
+      ],
+      "regionalPoints": [
+        12,
+        12
+      ],
+      "weightedMargin": -0.008644295986632725
+    },
+    "sha256": "b8827638be1385bb218a5c764b29e7aa8b60550532261c05cf79dded30806c3a",
+    "bytes": 9426927
+  },
+  {
+    "robot": "G1-29",
+    "blue": "RingCraft",
+    "red": "Evade",
+    "video": "match-g1-29-evade.mp4",
+    "poster": "match-g1-29-evade.webp",
+    "seconds": 40,
+    "layout": 27,
+    "seed": 7001,
+    "order": "AB",
+    "singleBout": {
+      "D": [
+        84.83630451147607,
+        0.0
+      ],
+      "usablePaths": [
+        12,
+        0
+      ],
+      "hits": [
+        3,
+        1
+      ],
+      "regionalPoints": [
+        4,
+        2
+      ],
+      "weightedMargin": 0.502668755060425
+    },
+    "sha256": "67b61d32334dadaf5499ee66c75dd76542eae7f12bea2f096ef0802bf7314af1",
+    "bytes": 9340389
+  }
+]
