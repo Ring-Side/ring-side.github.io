@@ -1,29 +1,11 @@
 const find = selector => document.querySelector(selector);
-const clips = [
-  ['a3-ringcraft','RingCraft on A3','Self-play · 14 s','Both A3 robots run the same policy. This excerpt shows seconds 11–25 of an independent demonstration.'],
-  ['g1-scorecard','G1-29 scorecard','Self-play · 16 s','The referee tracks active-hand diversity and score components during one evaluation bout. The panel shows cumulative values for this bout only.'],
-  ['a3-styles','Four styles on A3','Evaluator pairs · 12 s','Guard vs. Advance and Balanced vs. Evade appear above Guard vs. Balanced and Advance vs. Evade. These short demonstrations show the frozen policies in action.'],
-  ['platforms','Across 12 models','Guard vs. Advance · 15 s','Blue guards while red advances. Each five-second segment shows four separate demonstrations with matched robot models.'],
-  ['boxing002','Motion tracking','SuperMimic · 12 s','Twelve robots track the same Boxing-002 motion retargeted to each body. This is a tracking demonstration outside competition.']
-];
-const video = find('video');
-function selectClip(index, play) {
-  const [file, title, , description] = clips[index];
-  video.poster = './'+file+'.jpg';
-  video.src = './'+file+'.mp4';
-  video.setAttribute('aria-label',title);
-  find('#description').textContent = description;
-  [...find('#playlist').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
-  if(play) video.play().catch(()=>{ /* Native controls remain available. */ });
-}
-clips.forEach(([file,title,info],i)=>{
-  const b = document.createElement('button');
-  b.innerHTML = '<img alt="" src="./'+file+'.jpg"><span>'+title+'<small>'+info+'</small></span>';
-  b.onclick = ()=>selectClip(i,true);
-  find('#playlist').append(b);
-});
-selectClip(0,false);
-find('.primary').onclick = ()=>video.play().catch(()=>{});
+const hardware = document.querySelectorAll('.hardware video');
+find('.primary').onclick = () => hardware[0].play().catch(()=>{});
+document.addEventListener('play', event => {
+  if(event.target.tagName==='VIDEO') {
+    for(const player of document.querySelectorAll('video')) if(player!==event.target) player.pause();
+  }
+},true);
 const models = {a3:'A3',g1:'G1-29',g1_23dof:'G1-23',h1:'H1',h1_2:'H1-2',h2:'H2',r1:'R1',n1:'N1',t1:'T1',pm:'PM',x2_29dof:'X2',adam_pro:'Adam Pro'};
 for(const [file,name] of Object.entries(models)){
   find('#robots').insertAdjacentHTML('beforeend','<figure><img loading="lazy" alt="" src="./'+file+'.png"><figcaption>'+name+'</figcaption></figure>');

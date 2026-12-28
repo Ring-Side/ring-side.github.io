@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>RingSide — Benchmarking and Learning Humanoid Boxing Beyond Win Rate</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="site.js?v=2"></script>
 </head>
 <body id="top">
 <header><nav><a class="brand" href="#top"><img alt="" src="mark.svg">RingSide</a><a href="#replays">Replays</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#method">RingCraft</a></nav></header>
@@ -28,10 +28,21 @@
 <div><b>12</b>Robot models</div><div><b>2</b>Human avatars</div><div><b>4</b>Frozen evaluators</div><div><b>320</b>Evaluation seats</div>
 </div>
 <section id="replays">
-<div class="label">01 / Simulation</div>
-<h2>Bout replays</h2>
-<div class="player"><video controls muted playsinline preload="none" aria-label="Simulated boxing replay"></video><div id="playlist"></div></div>
-<p class="note" id="description" aria-live="polite"></p>
+<div class="label">01 / Hardware</div>
+<h2>Two A3 humanoids in live contact</h2>
+<div class="hardware">
+<article>
+<video controls muted playsinline preload="none" poster="a3-hardware-1.jpg" src="a3-hardware-1.mp4" aria-label="Full A3 bout shown in the paper"></video>
+<h3>Full bout <small>40 s · Real time</small></h3>
+<p>The two robots close the distance, exchange punches and regain their footing. This is the round shown in the paper.</p>
+</article>
+<article>
+<video controls muted playsinline preload="none" poster="a3-hardware-2.jpg" src="a3-hardware-2.mp4" aria-label="Earlier A3 hardware trial"></video>
+<h3>Earlier trial <small>40 s · Real time</small></h3>
+<p>Two A3 robots run an earlier version of the controller. Watch the changes in stance as the robots move across the floor.</p>
+</article>
+</div>
+<p class="note">Each video shows one continuous round. We cropped the footage, obscured bystanders and removed audio for anonymous review.</p>
 </section>
 <section id="benchmark">
 <div class="label">02 / Benchmark</div>
@@ -56,7 +67,7 @@
 <section id="method">
 <div class="label">04 / Controller</div><h2>RingCraft</h2>
 <p>At 10 Hz, RingCraft chooses a boxing skill, a 3D wrist target and a heading. A motion matcher gives extra weight to leg pose so the next clip fits the current stance. A 50 Hz ScaleBFM tracker learns to smooth the transitions between clips.</p>
-<p>We trained separate policies for A3 and G1 in self-play. On hardware, two A3 robots used torso trackers, inertial measurements and joint encoders to box for 40 seconds without falling. This was one live-contact bout. The comparison tables report simulation results.</p>
+<p>We trained separate policies for A3 and G1 in self-play. On hardware, two A3 robots used torso trackers, inertial measurements and joint encoders to box for 40 seconds without falling. The hardware trials and the simulation results use different policy checkpoints.</p>
 </section>
 </main>
 <footer><strong>RingSide</strong>Anonymous supplementary material<a href="#top">Back to top ↑</a></footer>

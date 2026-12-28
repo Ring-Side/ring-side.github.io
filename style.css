@@ -87,3 +87,11 @@ p{font-size:17px}
 footer{gap:8px;font-size:12px}
 }
 @media(max-width:360px){nav{gap:10px}.brand img{display:none}.actions a{padding:10px}#tabs button{padding:7px}}
+
+.hardware{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.hardware article{min-width:0}
+.hardware h3{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 10px;gap:10px;flex-wrap:wrap}
+.hardware h3 small{font:normal 14px Arial,sans-serif;letter-spacing:0}
+.hardware p{font-size:16px;margin:0}
+#replays .note{margin:24px 0 0;max-width:none}
+@media(max-width:760px){.hardware{grid-template-columns:1fr;gap:30px}}
