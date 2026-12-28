@@ -8,11 +8,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>RingSide — Benchmarking and Learning Humanoid Boxing Beyond Win Rate</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=3">
-<script defer src="site.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script defer src="site.js?v=5"></script>
 </head>
 <body id="top">
-<header><nav><a class="brand" href="#top"><img alt="" src="mark.svg">RingSide</a><a href="#replays">Hardware</a><a href="#simulation">Simulation</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#method">RingCraft</a></nav></header>
+<header><nav><a class="brand" href="#top"><img alt="" src="mark.svg">RingSide</a><a href="#replays">Hardware</a><a href="#simulation">Simulation</a><a href="#tracking">Tracking</a><a href="#benchmark">Benchmark</a><a href="#baselines">Baselines</a><a href="#results">Results</a><a href="#method">RingCraft</a></nav></header>
 <main>
 <div class="cover">
 <div class="hero">
@@ -68,8 +68,28 @@
 </div>
 <p class="note">Each replay shows a full 40-second bout selected for sustained exchanges. The counts list blue first and red second. The referee counts clean hits independently of the active-hand filter used for diversity. RingCraft’s averages cover 32 layouts from both sides. Only the four fixed opponents contribute to robustness.</p>
 </section>
+<section id="tracking">
+<div class="label">03 / Motion tracking</div>
+<h2>One motion, twelve robots</h2>
+<p>Each robot uses its own SuperMimic tracker to follow Boxing-002 at 50 Hz. Compare the first 12 seconds in sync, or select a robot to watch the full sequence with the reference pose in green.</p>
+<div class="trackingLayout">
+<div class="motionView">
+<video controls muted playsinline preload="metadata" poster="track-all.jpg" src="track-all.mp4" aria-label="Boxing-002 on all twelve robots"></video>
+<div class="motionCaption">
+<h3 id="trackName" aria-live="polite">All 12 robots <small>Boxing-002 · First 12 seconds</small></h3>
+<button id="allTracks" aria-pressed="true">All 12</button>
+</div>
+<p class="note">Errors cover each robot’s full sequence. Body error measures the root-relative distance between tracked and reference body positions. Joint error measures the difference in joint angles. Both are root mean square (RMS) values.</p>
+</div>
+<div class="motionStats">
+<div class="statLine" id="motionHeaders"><span>Robot</span><span>Body (cm)</span><span>Joint (rad)</span></div>
+<div id="tracks" role="group" aria-label="Select a full recording by robot"></div>
+<a href="tracking.csv" download>Download tracking results ↓</a>
+</div>
+</div>
+</section>
 <section id="benchmark">
-<div class="label">03 / Benchmark</div>
+<div class="label">04 / Benchmark</div>
 <h2>How RingSide scores a bout</h2>
 <p>Each controller faces four fixed opponents and a copy of itself. Guard holds position, Balanced mixes steps and strikes, Advance closes distance, and Evade moves away after misses. Each matchup starts from 32 layouts with both sides evaluated.</p>
 <div class="grid">
@@ -80,8 +100,33 @@
 <details><summary>Round rules and automatic referee</summary><p>Rounds last up to 40 seconds in a 6 × 6 m ring. The referee checks wrist extension, closing speed and glove impact on the head or torso. Sustained pushes earn no points. A fall or five seconds of continuous torso contact with the wall ends the round. Simultaneous violations result in a draw.</p><p>At full distance, a bout without clean strikes is a draw. The scorecard weights clean punching at 65%, effective aggression at 15%, ring control at 10% and defense at 10%.</p></details>
 <h3 class="roster">Supported robot models</h3><div id="robots"></div>
 </section>
+<section id="baselines">
+<div class="label">05 / Baselines</div>
+<h2>Head-to-head and across styles</h2>
+<p>Choose a baseline to compare its 64 direct bouts against RingCraft with its performance against four fixed styles.</p>
+<div id="systems" role="group" aria-label="Baseline"></div>
+<div class="comparisons">
+<div class="directPanel">
+<h3 id="duel"></h3>
+<div class="duelStats"><b id="percent"></b><div><strong id="record"></strong><small>Baseline win rate against RingCraft</small></div></div>
+<div class="corners"><span id="bWins"></span><span>RingCraft win</span><span>Fall</span></div>
+<div id="outcomes" role="group" aria-label="Individual bout results"></div>
+<div id="outcome" aria-live="polite"></div>
+<p class="note">Select a cell to inspect one bout. Both rows use the same 32 layouts, with the baseline starting on opposite sides.</p>
+</div>
+<div class="stylePanel">
+<h3>Scores against fixed opponents</h3>
+<table class="styleTable" aria-label="Mean scores and falls over the evaluation panel">
+<thead><tr><th>Style</th><th id="challenger"></th><th>RingCraft</th></tr></thead>
+<tbody id="styleRows"></tbody>
+</table>
+<p class="note">Each style score averages 64 seats. A score of 50 is even. Falls include all 320 seats, including self-play.</p>
+</div>
+</div>
+<a href="bouts.csv" download>Download all 384 direct bouts ↓</a>
+</section>
 <section id="results">
-<div class="label">04 / Results</div><h2>What does a win leave out?</h2>
+<div class="label">06 / Results</div><h2>What does a win leave out?</h2>
 <p>HoloBoxing won 85.94% of decisive bouts against RingCraft on G1-29. Across the broader evaluation, it fell in 14.38% of seats, compared with 0.31% for RingCraft.</p>
 <div id="tabs"></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Comparison results"><table><thead><tr><th>Controller</th><th>Model</th><th>D ↑</th><th>R ↑</th><th>Sensing</th><th>P ↑</th><th>F (%) ↓</th><th>Direct win (%)</th></tr></thead><tbody></tbody></table></div>
@@ -89,7 +134,7 @@
 <a href="results.csv" download>Download all results ↓</a>
 </section>
 <section id="method">
-<div class="label">05 / Controller</div><h2>RingCraft</h2>
+<div class="label">07 / Controller</div><h2>RingCraft</h2>
 <p>At 10 Hz, RingCraft chooses a boxing skill, a 3D wrist target and a heading. A motion matcher gives extra weight to leg pose so the next clip fits the current stance. A 50 Hz ScaleBFM tracker learns to smooth the transitions between clips.</p>
 <p>We trained separate policies for A3 and G1 in self-play. On hardware, two A3 robots used torso trackers, inertial measurements and joint encoders to box for 40 seconds without falling. The hardware trials and the simulation results use different policy checkpoints.</p>
 </section>
