@@ -129,8 +129,8 @@
 </section>
 <section id="cases">
 <div class="label">06 / Case studies</div>
-<h2>What does self-play miss?</h2>
-<p class="takeaway">A controller can stay upright for 40 seconds against a copy of itself and fall when a frozen opponent changes the pace.</p>
+<h2>Overfitting in latent action spaces</h2>
+<p class="takeaway">On A3, both AMP-Latent and RingCraft train through self-play. AMP-Latent learns actions in a 32-dimensional latent space. It covers less of the motion library and falls more often when the opponent changes. RingCraft selects semantic motions and stays upright in all 320 evaluation seats.</p>
 <a class="supercut" href="fall-highlights.mp4">▶ &nbsp; Watch all three falls · 17 s</a>
 <div id="pairPicker" role="group" aria-label="Choose a controller and evaluator"></div>
 <div id="pairSummary" aria-live="polite" aria-atomic="true">
@@ -139,7 +139,7 @@
 </div>
 <div class="pairView">
 <article>
-<h3><span>Self-play</span><small id="selfEnd"></small></h3>
+<h3><span>Mirror match</span><small id="selfEnd"></small></h3>
 <video muted playsinline controls preload="metadata"></video>
 </article>
 <article>
@@ -159,7 +159,7 @@
 <div class="reportHeading"><h3>Cumulative falls in the evaluation</h3><small>64 evaluated seats per condition</small></div>
 <div class="byTime"><label for="cutoff">Elapsed time</label><input type="range" id="cutoff" min="0" max="40" value="40" step="1"><output for="cutoff" id="elapsed">40 s</output></div>
 <div id="fallBars"></div>
-<p class="note">Each self-play bout contributes both seats. Against a frozen opponent, the controller starts on each side of 32 layouts. Only the four frozen opponents contribute to robustness.</p>
+<p class="note">Self-play here means a mirror match against a copy of the same policy. Each mirror match contributes both seats. Against a frozen opponent, the controller starts on each side of 32 layouts. Only the four frozen opponents contribute to robustness.</p>
 </div>
 <div class="downloads"><a href="falls.csv" download>Fall rates by opponent ↓</a><a href="fall-seats.csv" download>640 evaluation seats ↓</a><a href="examples.csv" download>Replay details ↓</a></div>
 </section>
