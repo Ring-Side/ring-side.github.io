@@ -38,8 +38,57 @@ for (const [name, rows] of Object.entries(comparisons)) {
     find('tbody').innerHTML = rows.map((row,i)=>
       '<tr'+(i===rows.length-1?' class="ours"':'')+'>'+row.map(value=>'<td>'+(value||'—')+'</td>').join('')+'</tr>'
     ).join('');
-    find('#caption').textContent = 'Direct win reports each row’s win rate against RingCraft on '+(name==='Systems'?'G1-29':'A3')+' excluding draws. D measures diversity, R robustness, P smoothness and F fall rate. Pose includes onboard proprioception and external pose tracking. Dashes indicate inapplicable or unreported values.';
+    find('#caption').textContent = 'Direct win reports each row’s win rate against RingCraft on '+(name==='Systems'?'G1-29':'A3')+' excluding draws. D measures diversity, R robustness, P physical deployability and F fall rate. Pose includes onboard proprioception and external pose tracking. Dashes indicate inapplicable or unreported values.';
   };
   find('#tabs').append(b);
 }
 find('#tabs button').click();
+
+// Layout, strike paths and clean hits describe the replay (blue, red).
+// D, score and falls cover all 64 seats for that matchup.
+const matchups = {
+  'a3': {
+    ringcraft: {"layout": 9, "paths": [38, 39], "hits": [11, 18], "D": "78.07", "score": null, "falls": 0},
+    guard: {"layout": 6, "paths": [8, 2], "hits": [2, 0], "D": "59.15", "score": "63.44", "falls": 0},
+    balanced: {"layout": 3, "paths": [30, 10], "hits": [7, 4], "D": "74.67", "score": "80.97", "falls": 0},
+    advance: {"layout": 21, "paths": [36, 29], "hits": [19, 12], "D": "78.14", "score": "64.00", "falls": 0},
+    evade: {"layout": 23, "paths": [28, 2], "hits": [4, 3], "D": "75.45", "score": "86.01", "falls": 0},
+  },
+  'g1-29': {
+    ringcraft: {"layout": 5, "paths": [25, 27], "hits": [6, 5], "D": "84.45", "score": null, "falls": 0},
+    guard: {"layout": 14, "paths": [13, 0], "hits": [5, 0], "D": "84.54", "score": "73.22", "falls": 0},
+    balanced: {"layout": 11, "paths": [13, 9], "hits": [3, 2], "D": "84.26", "score": "63.65", "falls": 0},
+    advance: {"layout": 7, "paths": [25, 31], "hits": [7, 7], "D": "84.28", "score": "52.97", "falls": 0},
+    evade: {"layout": 27, "paths": [12, 0], "hits": [3, 1], "D": "82.77", "score": "70.04", "falls": 1},
+  },
+};
+const replay = find('#simulation video');
+function displayMatch(switchVideo) {
+  const model = find('#models [aria-pressed=true]');
+  const match = find('#opponents [aria-pressed=true]');
+  const key = match.dataset.match;
+  const red = key === 'ringcraft' ? 'RingCraft' : match.textContent;
+  const {layout, paths, hits, D, score, falls} = matchups[model.dataset.model][key];
+  const title = model.textContent + ' · RingCraft vs ' + red;
+  find('.red').textContent = red;
+  find('.round').textContent = 'Layout ' + layout + ' · Strike paths ' + paths.join(' / ') +
+    ' · Clean hits ' + hits.join(' / ');
+  find('.aggregate').textContent = 'Diversity ' + D + (score ? ' · Mean score ' + score : '') +
+    ' · Falls ' + falls + '/64';
+  find('.sample').textContent = model.textContent + ' · All 64 seats';
+  replay.setAttribute('aria-label', title);
+  if (switchVideo) {
+    const file = 'match-' + model.dataset.model + '-' + key;
+    replay.poster = file + '.webp';
+    replay.src = file + '.mp4';
+    replay.play().catch(()=>{});
+  }
+}
+for (const control of document.querySelectorAll('.controls button')) {
+  control.onclick = () => {
+    if (control.getAttribute('aria-pressed') === 'true') return;
+    for (const button of control.parentElement.children) button.setAttribute('aria-pressed', button === control);
+    displayMatch(true);
+  };
+}
+displayMatch(false);

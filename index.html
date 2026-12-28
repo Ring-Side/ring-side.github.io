@@ -8,11 +8,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>RingSide — Benchmarking and Learning Humanoid Boxing Beyond Win Rate</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="site.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="site.js?v=3"></script>
 </head>
 <body id="top">
-<header><nav><a class="brand" href="#top"><img alt="" src="mark.svg">RingSide</a><a href="#replays">Replays</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#method">RingCraft</a></nav></header>
+<header><nav><a class="brand" href="#top"><img alt="" src="mark.svg">RingSide</a><a href="#replays">Hardware</a><a href="#simulation">Simulation</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#method">RingCraft</a></nav></header>
 <main>
 <div class="cover">
 <div class="hero">
@@ -44,20 +44,44 @@
 </div>
 <p class="note">Each video shows one continuous round. We cropped the footage, obscured bystanders and suppressed speech. Unmute to hear the robots’ footsteps and glove impacts.</p>
 </section>
+<section id="simulation">
+<div class="label">02 / Simulation</div>
+<h2>RingCraft in the ring</h2>
+<div class="controls">
+<div role="group" aria-label="Robot model" id="models">
+<button data-model="a3" aria-pressed="true">A3</button>
+<button data-model="g1-29" aria-pressed="false">G1-29</button>
+</div>
+<div role="group" aria-label="Red corner" id="opponents">
+<button data-match="ringcraft" aria-pressed="true">Self-play</button>
+<button data-match="guard" aria-pressed="false">Guard</button>
+<button data-match="balanced" aria-pressed="false">Balanced</button>
+<button data-match="advance" aria-pressed="false">Advance</button>
+<button data-match="evade" aria-pressed="false">Evade</button>
+</div>
+</div>
+<video controls muted playsinline preload="none" poster="match-a3-ringcraft.webp" src="match-a3-ringcraft.mp4" aria-label="A3 RingCraft self-play"></video>
+<div class="matchInfo" aria-live="polite" aria-atomic="true">
+<div><h3><span class="blue">RingCraft</span> <span class="versus">vs</span> <span class="red">RingCraft</span></h3>
+<div class="round"></div></div>
+<div><h3 class="sample"></h3><div class="aggregate"></div></div>
+</div>
+<p class="note">Each replay shows a full 40-second bout selected for sustained exchanges. The counts list blue first and red second. The referee counts clean hits independently of the active-hand filter used for diversity. RingCraft’s averages cover 32 layouts from both sides. Only the four fixed opponents contribute to robustness.</p>
+</section>
 <section id="benchmark">
-<div class="label">02 / Benchmark</div>
+<div class="label">03 / Benchmark</div>
 <h2>How RingSide scores a bout</h2>
 <p>Each controller faces four fixed opponents and a copy of itself. Guard holds position, Balanced mixes steps and strikes, Advance closes distance, and Evade moves away after misses. Each matchup starts from 32 layouts with both sides evaluated.</p>
 <div class="grid">
 <article><h3>Strike diversity <em>D</em></h3>Do the punches vary? We compare the striking hand and the shape and position of its wrist path across pairs of punches. Misses count too.</article>
 <article><h3>Robustness <em>R</em></h3>Does one opponent expose a weakness? The mean score against the four fixed styles contributes 75%, and the weakest matchup contributes 25%.</article>
-<article><h3>Deployability <em>P / F</em></h3>Could the robot use these inputs on hardware? We check sensing requirements and report actuation smoothness (P) and fall rate (F) separately.</article>
+<article><h3>Physical deployability <em>P / F</em></h3>Could the robot use these inputs on hardware? We check sensing requirements and report the physical deployability score (P) and fall rate (F) separately.</article>
 </div>
 <details><summary>Round rules and automatic referee</summary><p>Rounds last up to 40 seconds in a 6 × 6 m ring. The referee checks wrist extension, closing speed and glove impact on the head or torso. Sustained pushes earn no points. A fall or five seconds of continuous torso contact with the wall ends the round. Simultaneous violations result in a draw.</p><p>At full distance, a bout without clean strikes is a draw. The scorecard weights clean punching at 65%, effective aggression at 15%, ring control at 10% and defense at 10%.</p></details>
 <h3 class="roster">Supported robot models</h3><div id="robots"></div>
 </section>
 <section id="results">
-<div class="label">03 / Results</div><h2>What does a win leave out?</h2>
+<div class="label">04 / Results</div><h2>What does a win leave out?</h2>
 <p>HoloBoxing won 85.94% of decisive bouts against RingCraft on G1-29. Across the broader evaluation, it fell in 14.38% of seats, compared with 0.31% for RingCraft.</p>
 <div id="tabs"></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Comparison results"><table><thead><tr><th>Controller</th><th>Model</th><th>D ↑</th><th>R ↑</th><th>Sensing</th><th>P ↑</th><th>F (%) ↓</th><th>Direct win (%)</th></tr></thead><tbody></tbody></table></div>
@@ -65,7 +89,7 @@
 <a href="results.csv" download>Download all results ↓</a>
 </section>
 <section id="method">
-<div class="label">04 / Controller</div><h2>RingCraft</h2>
+<div class="label">05 / Controller</div><h2>RingCraft</h2>
 <p>At 10 Hz, RingCraft chooses a boxing skill, a 3D wrist target and a heading. A motion matcher gives extra weight to leg pose so the next clip fits the current stance. A 50 Hz ScaleBFM tracker learns to smooth the transitions between clips.</p>
 <p>We trained separate policies for A3 and G1 in self-play. On hardware, two A3 robots used torso trackers, inertial measurements and joint encoders to box for 40 seconds without falling. The hardware trials and the simulation results use different policy checkpoints.</p>
 </section>
