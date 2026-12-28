@@ -9,7 +9,7 @@
 <title>RingSide — Benchmarking and Learning Humanoid Boxing Beyond Win Rate</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css?v=5">
-<script defer src="site.js?v=5"></script>
+<script defer src="site.js?v=6"></script>
 </head>
 <body id="top">
 <header><nav><a class="brand" href="#top"><img alt="" src="mark.svg">RingSide</a><a href="#replays">Hardware</a><a href="#simulation">Simulation</a><a href="#tracking">Tracking</a><a href="#benchmark">Benchmark</a><a href="#baselines">Baselines</a><a href="#results">Results</a><a href="#method">RingCraft</a></nav></header>
@@ -60,13 +60,13 @@
 <button data-match="evade" aria-pressed="false">Evade</button>
 </div>
 </div>
-<video controls muted playsinline preload="none" poster="match-a3-ringcraft.webp" src="match-a3-ringcraft.mp4" aria-label="A3 RingCraft self-play"></video>
+<video controls muted playsinline preload="none" poster="match-a3-ringcraft.webp?v=6" src="match-a3-ringcraft.mp4?v=6" aria-label="A3 RingCraft self-play"></video>
 <div class="matchInfo" aria-live="polite" aria-atomic="true">
 <div><h3><span class="blue">RingCraft</span> <span class="versus">vs</span> <span class="red">RingCraft</span></h3>
 <div class="round"></div></div>
 <div><h3 class="sample"></h3><div class="aggregate"></div></div>
 </div>
-<p class="note">Each replay shows a full 40-second bout selected for sustained exchanges. The counts list blue first and red second. The referee counts clean hits independently of the active-hand filter used for diversity. RingCraft’s averages cover 32 layouts from both sides. Only the four fixed opponents contribute to robustness.</p>
+<p class="note">Each replay shows a full 40-second bout selected for sustained exchanges. The counts list blue first and red second. The referee counts clean hits independently of the active-hand filter used for diversity. RingCraft’s averages cover 32 layouts from both sides. Only the four fixed opponents contribute to robustness. In A3 replays, glove compression is a visual approximation. The recorded motions, collision geometry and scores are unchanged.</p>
 </section>
 <section id="tracking">
 <div class="label">03 / Motion tracking</div>
@@ -74,7 +74,7 @@
 <p>Each robot uses its own SuperMimic tracker to follow Boxing-002 at 50 Hz. Compare the first 12 seconds in sync, or select a robot to watch the full sequence with the reference pose in green.</p>
 <div class="trackingLayout">
 <div class="motionView">
-<video controls muted playsinline preload="metadata" poster="track-all.jpg" src="track-all.mp4" aria-label="Boxing-002 on all twelve robots"></video>
+<video controls muted playsinline preload="metadata" poster="track-all.jpg?v=6" src="track-all.mp4?v=6" aria-label="Boxing-002 on all twelve robots"></video>
 <div class="motionCaption">
 <h3 id="trackName" aria-live="polite">All 12 robots <small>Boxing-002 · First 12 seconds</small></h3>
 <button id="allTracks" aria-pressed="true">All 12</button>

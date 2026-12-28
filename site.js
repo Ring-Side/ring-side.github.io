@@ -79,8 +79,9 @@ function displayMatch(switchVideo) {
   replay.setAttribute('aria-label', title);
   if (switchVideo) {
     const file = 'match-' + model.dataset.model + '-' + key;
-    replay.poster = file + '.webp';
-    replay.src = file + '.mp4';
+    const version = model.dataset.model === 'a3' ? '?v=6' : '';
+    replay.poster = file + '.webp' + version;
+    replay.src = file + '.mp4' + version;
     replay.play().catch(()=>{});
   }
 }
@@ -162,9 +163,9 @@ function selectTrack(id) {
   find('#trackName').innerHTML=name+' <small>Boxing-002 · '+meta+'</small>';
   const resume = grid || tracker.ended || tracker.currentTime>=motionData[id][1] ? 0 : tracker.currentTime;
   tracker.setAttribute('aria-label','Boxing-002 on '+name);
-  if (grid)tracker.poster='track-all.jpg';
+  if (grid)tracker.poster='track-all.jpg?v=6';
   else tracker.removeAttribute('poster');
-  tracker.src='track-'+id+'.mp4';
+  tracker.src='track-'+id+'.mp4'+(grid || id==='a3' ? '?v=6' : '');
   tracker.onloadedmetadata=()=>{if(resume>0)tracker.currentTime=resume};
   tracker.play().catch(()=>{});
   const box=tracker.getBoundingClientRect();
