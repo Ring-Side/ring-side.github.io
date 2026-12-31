@@ -1,0 +1,57 @@
+{
+  "robot": "x2_29dof",
+  "tracker": "SuperMimic",
+  "version": "X2 wrist v2",
+  "iteration": 20000,
+  "tracker_sha256": "5b334780791f0b3d5759bc8c8c34c84315d4ac7130495c4809d2153ee415a0a9",
+  "wrist_links": [
+    "left_wrist_roll_link",
+    "right_wrist_roll_link"
+  ],
+  "wrist_axis_order": [
+    "left_wrist_pitch_joint",
+    "right_wrist_pitch_joint",
+    "left_wrist_roll_joint",
+    "right_wrist_roll_joint"
+  ],
+  "training_library_replay": {
+    "clips": 108,
+    "complete": 108,
+    "joint_rad": 0.12057894468307495,
+    "body_m": 0.039619702845811844,
+    "wrist_mae_deg": [
+      6.223672866821289,
+      9.789398193359375,
+      6.17767333984375,
+      5.670341968536377
+    ]
+  },
+  "boxing_002": {
+    "studio": {
+      "steps": 600,
+      "frames": 300,
+      "seconds": 12,
+      "body_rms_m": 0.04476481215417134,
+      "joint_rms_rad": 0.13899606269344889,
+      "wrist_mae_deg": [
+        12.495903968811035,
+        7.492818355560303,
+        14.055048942565918,
+        7.460582733154297
+      ]
+    },
+    "boxing002": {
+      "steps": 4666,
+      "frames": 934,
+      "seconds": 93.32,
+      "body_rms_m": 0.0437162281954335,
+      "joint_rms_rad": 0.13402337821684782,
+      "wrist_mae_deg": [
+        7.418219089508057,
+        6.378787994384766,
+        7.585113525390625,
+        5.239760398864746
+      ]
+    }
+  }
+}

@@ -50,7 +50,7 @@ for (const control of document.querySelectorAll('.controls button')) {
 displayMatch(false);
 
 // Controlled joints, simulated seconds, body RMS (cm), joint RMS (rad).
-const motionData = {"a3": [29, 92.68, 3.322482, 0.1093545], "g1": [29, 92.68, 2.97738, 0.0872279], "g1_23dof": [23, 92.68, 2.881771, 0.0902476], "h1": [19, 92.68, 4.754476, 0.1046256], "h1_2": [27, 92.68, 3.836248, 0.1020496], "h2": [29, 92.68, 4.360222, 0.1388523], "r1": [24, 92.68, 2.62656, 0.0877312], "n1": [23, 92.68, 2.641312, 0.108974], "t1": [21, 92.68, 3.694903, 0.1246983], "pm": [23, 92.68, 3.592245, 0.109863], "x2_29dof": [29, 93.32, 4.107124, 0.3127435], "adam_pro": [29, 93.32, 5.299738, 0.1544278]};
+const motionData = {"a3": [29, 92.68, 3.322482, 0.1093545], "g1": [29, 92.68, 2.97738, 0.0872279], "g1_23dof": [23, 92.68, 2.881771, 0.0902476], "h1": [19, 92.68, 4.754476, 0.1046256], "h1_2": [27, 92.68, 3.836248, 0.1020496], "h2": [29, 92.68, 4.360222, 0.1388523], "r1": [24, 92.68, 2.62656, 0.0877312], "n1": [23, 92.68, 2.641312, 0.108974], "t1": [21, 92.68, 3.694903, 0.1246983], "pm": [23, 92.68, 3.592245, 0.109863], "x2_29dof": [29, 93.32, 4.371623, 0.1340234], "adam_pro": [29, 93.32, 5.299738, 0.1544278]};
 const tracker = find('#tracking video');
 function selectTrack(id) {
   const grid = id==='all';
@@ -65,9 +65,10 @@ function selectTrack(id) {
   find('#trackName').innerHTML=name+' <small>Boxing-002 · '+meta+'</small>';
   const resume = grid || tracker.ended || tracker.currentTime>=motionData[id][1] ? 0 : tracker.currentTime;
   tracker.setAttribute('aria-label','Boxing-002 on '+name);
-  if (grid)tracker.poster='track-all.jpg?v=fit1';
+  if (grid)tracker.poster='track-all.jpg?v=x2v2';
+  else if(id==='x2_29dof')tracker.poster='x2.jpg';
   else tracker.removeAttribute('poster');
-  tracker.src='track-'+id+'.mp4'+(grid || id==='a3' ? '?v=6' : '');
+  tracker.src='track-'+id+'.mp4'+(grid || id==='x2_29dof' ? '?v=x2v2' : id==='a3' ? '?v=6' : '');
   tracker.onloadedmetadata=()=>{if(resume>0)tracker.currentTime=resume};
   tracker.play().catch(()=>{});
   const box=tracker.getBoundingClientRect();

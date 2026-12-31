@@ -16,9 +16,14 @@
     "radius_factor": 1
   },
   "release": {
-    "RingSide-Arena.zip": "318383d5dd3fb91f397d7a04c515f168e3f53a296bae03486fd70db473474cff",
-    "RingSide-CPU.zip": "cc913baae6b1000baec8678dedeb5b3091208957ae115eb6447dd7c98398fd94",
-    "RingSide-source.zip": "f57dee346bf9fa4ad717e290914e38b2f5b5854d971e93e18206942cd78ab40c",
-    "RingSide.html": "db31c675a48ad52115e73524f4aa2b0d84aec5b66fcd8b245d82b56001e434a1"
+    "RingSide-Arena.zip": "ecd36dbd1c9e0b4298038d42691338c03b3143c504379f700294f8743946edfc",
+    "RingSide-CPU.zip": "078030042901745c6de71bfe856e559739b75a97b966276c868ad3d65685ad83",
+    "RingSide-source.zip": "1a76ff4cd89794c2d1cff655c687037dde3012df6cf7dae6b712aface827f82d",
+    "RingSide.html": "d3d0a7d50c01f3129db1ea0e746a84137008029e5f079184c7af8a076aef7855"
+  },
+  "x2": {
+    "tracker": "SuperMimic v2",
+    "tracker_sha256": "5b334780791f0b3d5759bc8c8c34c84315d4ac7130495c4809d2153ee415a0a9",
+    "seed": 7401
   }
 }

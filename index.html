@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>RingSide: Benchmarking and Learning Humanoid Boxing Beyond Win Rate</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=fit1">
-<script defer src="site.js?v=fit1"></script>
+<link rel="stylesheet" href="style.css?v=x2v2">
+<script defer src="site.js?v=x2v2"></script>
 </head>
 <body id="top">
 <header><nav><a class="brand" href="#top"><img alt="" src="mark.svg">RingSide</a><a href="#replays">Hardware</a><a href="#simulation">Simulation</a><a href="#tracking">Tracking</a><a href="#benchmark">Benchmark</a><a href="#baselines">Results</a><a href="#cases">Case studies</a><a href="#method">RingCraft</a></nav></header>
@@ -80,17 +80,18 @@
 <p>All 12 SuperMimic trackers completed the same continuous boxing sequence (Boxing-002, about 93 s). Compare the first 12 seconds in sync, or select a robot to watch the full sequence with the reference pose in green.</p>
 <div class="trackingLayout">
 <div class="motionView">
-<video controls muted playsinline preload="metadata" poster="track-all.jpg?v=fit1" src="track-all.mp4?v=6" aria-label="Boxing-002 on all twelve robots"></video>
+<video controls muted playsinline preload="metadata" poster="track-all.jpg?v=x2v2" src="track-all.mp4?v=x2v2" aria-label="Boxing-002 on all twelve robots"></video>
 <div class="motionCaption">
 <h3 id="trackName" aria-live="polite">All 12 robots <small>Boxing-002 · First 12 seconds</small></h3>
 <button id="allTracks" aria-pressed="true">All 12</button>
 </div>
-<p class="note">Appendix Table V reports errors over the full sequence, including frames beyond the 12-second preview. Body error measures the root-relative distance between tracked and reference body positions. Joint error measures the difference in joint angles. Both are root mean square (RMS) values.</p>
+<p class="note">Appendix Table VI reports errors over the full sequence, including frames beyond the 12-second preview. Body error measures the root-relative distance between tracked and reference body positions. Joint error measures the difference in joint angles. Both are root mean square (RMS) values.</p>
+<div class="downloads"><a class="x2link" href="x2.html">Explore X2 · Studio replay and six evaluator pairings →</a></div>
 </div>
 <div class="motionStats">
 <div class="statLine" id="motionHeaders"><span>Robot</span><span>Body (cm)</span><span>Joint (rad)</span></div>
 <div id="tracks" role="group" aria-label="Select a full recording by robot"></div>
-<a href="tracking.csv" download>Download tracking results ↓</a>
+<a href="tracking.csv?v=x2v2" download>Download tracking results ↓</a>
 </div>
 </div>
 </section>
@@ -106,42 +107,47 @@
 </div>
 <details><summary>Round rules and automatic referee</summary>
 <p>Each bout lasts up to 40 s in a 6 × 6 m ring. Physics runs at 200 Hz and the benchmark logs states at 50 Hz. A fall or continuous torso–wall contact above 5 N for 5 s ends the bout. The other boxer wins unless both violate a rule simultaneously, in which case they draw.</p>
-<p><b>Clean strikes.</b> The referee matches wrist extension to a force-balanced glove contact on the head or torso. Approach speed must reach 0.2 m/s. Each confirmed strike scores once. Sustained pressure earns no repeat credit.</p>
+<p><b>Clean strikes.</b> The referee matches wrist extension to a force-balanced glove contact on the head or torso. Contact force must reach 40 N and closing speed must reach 0.2 m/s. Each hand must drop below 40 N for 40 ms before it can score again. Each confirmed strike scores once. Sustained pressure earns no repeat credit.</p>
 <p><b>Direct bouts.</b> At full distance, zero clean strikes mean a draw. Otherwise the scorecard weights clean striking at 65%, effective aggression at 15%, ring control at 10% and defense at 10%. Clean striking uses 1 + min(impact force / 700 N, 1) per hit. The referee omits defense when either boxer faces no attempts or guard-force data are unavailable, as on A3. The remaining weights stay fixed.</p>
 <p><b>Robustness.</b> Regional points use the 200 N and 700 N force tiers, with head strikes worth twice the torso points. At full distance a boxer scoring p points against q receives 100 × (p + 1) / (p + q + 2). An early win, draw or loss scores 100, 50 or 0.</p>
-<div class="downloads"><a href="a3_fit.json" download>A3 contact rules ↓</a><a href="score_protocol.json" download>Scoring protocol ↓</a><a href="version.json" download>Release checksums ↓</a></div></details>
+<div class="downloads"><a href="a3_fit.json" download>A3 contact rules ↓</a><a href="score_protocol.json" download>Scoring protocol ↓</a><a href="version.json?v=x2v2" download>Release checksums ↓</a></div></details>
+<details id="styles"><summary>Table II · How the four evaluators move on A3</summary>
+<p>Guard steps back most often. Advance spends most of its time punching. The percentages describe representative A3 action shares. Rounding can shift row totals slightly.</p>
+<div class="scroll"><table class="shares"><thead><tr><th>Evaluator</th><th>Back</th><th>Sidestep</th><th>Forward</th><th>Punch</th><th>Idle</th></tr></thead><tbody><tr><th scope="row">Guard</th><td><b>71.0%</b></td><td>21.3%</td><td>0.5%</td><td>2.6%</td><td>4.6%</td></tr><tr><th scope="row">Balanced</th><td>26.0%</td><td><b>30.0%</b></td><td>12.3%</td><td>20.9%</td><td>10.9%</td></tr><tr><th scope="row">Advance</th><td>0.0%</td><td>3.4%</td><td>13.4%</td><td><b>82.2%</b></td><td>1.0%</td></tr><tr><th scope="row">Evade</th><td>29.7%</td><td><b>45.0%</b></td><td>15.1%</td><td>0.2%</td><td>9.9%</td></tr></tbody></table></div></details>
 <h3 class="roster">Supported robot models</h3><div id="robots"></div>
 </section>
 <section id="baselines">
-<div class="label" id="results">05 / Main results · Tables III and IV</div>
+<div class="label" id="results">05 / Main results · Tables IV and V</div>
 <h2>What does a win leave out?</h2>
 <p class="takeaway">On A3, AMP-Latent wins 60 of 64 direct bouts against RingCraft. In a separate evaluation across five opponent conditions, AMP-Latent falls in 105 of 320 seats. RingCraft stays upright in all 320.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Main results, scroll horizontally to view all metrics">
 <table class="panel" aria-label="Results for systems, action spaces and low-level trackers" aria-describedby="tableLegend">
-<thead><tr><th scope="col" rowspan="2">Controller</th><th scope="col" rowspan="2">Model</th><th scope="col">Diversity</th><th scope="col">Robustness</th><th scope="colgroup" colspan="3">Deployability</th><th scope="col">Direct win</th></tr>
-<tr><th scope="col">D ↑</th><th scope="col">R ↑</th><th scope="col">Sensing</th><th scope="col">P ↑</th><th scope="col">F (%) ↓</th><th scope="col">vs. RingCraft (%)</th></tr></thead><tbody><tr class="part"><th colspan="8" scope="rowgroup"><div><span>A</span>Cross-paradigm comparison · RQ1<small>Which controllers combine diverse strikes with stable physical execution?</small></div></th></tr>
-<tr><th scope="row">NCP</th><td>Avatar</td><td>80.40</td><td>66.01</td><td>Full state, force</td><td>n.a.</td><td>4.38</td><td>—</td></tr>
-<tr><th scope="row">SMPLOlympics/<wbr>PULSE</th><td>Avatar</td><td>53.76</td><td>25.74</td><td>Full state, force</td><td>n.a.</td><td>16.25</td><td>—</td></tr>
-<tr><th scope="row">GGSD</th><td>G1-23</td><td>80.34</td><td>47.98</td><td>Full state, clock, health</td><td>10.43</td><td>26.56</td><td>43.75</td></tr>
-<tr><th scope="row">HoloBoxing</th><td>G1-29</td><td><strong>84.50</strong></td><td><strong>75.78</strong></td><td>Pose, velocity, clock, score</td><td>26.88</td><td>14.38</td><td>85.94</td></tr>
-<tr><th scope="row">RoboStriker</th><td>G1-29</td><td>45.03</td><td>36.77</td><td>Pose</td><td>65.79</td><td>49.06</td><td>34.38</td></tr>
-<tr class="ours"><th scope="row">RingCraft</th><td>G1-29</td><td>84.06</td><td>61.97</td><td>Pose</td><td><strong>79.44</strong></td><td><strong>0.31</strong></td><td>—</td></tr>
-</tbody><tbody><tr class="part"><th colspan="8" scope="rowgroup"><div><span>B</span>Action space on A3 · RQ2<small>Compare latent actions with semantic motions on the same robot, motion library and arena.</small></div></th></tr>
-<tr><th scope="row">AMP-Regularized Latent</th><td>A3</td><td>59.07</td><td>56.15</td><td>Pose</td><td>28.34</td><td>32.81</td><td>93.75</td></tr>
-<tr class="ours"><th scope="row">RingCraft (Semantic Motion)</th><td>A3</td><td><strong>71.91</strong></td><td><strong>72.92</strong></td><td>Pose</td><td><strong>61.54</strong></td><td><strong>0.00</strong></td><td>—</td></tr>
-</tbody><tbody><tr class="part"><th colspan="8" scope="rowgroup"><div><span>C</span>Tracker and Seam Adapter on A3 · RQ3<small>The high-level RingCraft policy stays fixed. We vary the tracker and the Seam Adapter.</small></div></th></tr>
-<tr><th scope="row">RingCraft + SuperMimic</th><td>A3</td><td><strong>73.41</strong></td><td><strong>76.80</strong></td><td>Pose</td><td>41.00</td><td>0.94</td><td>70.31</td></tr>
-<tr><th scope="row">RingCraft + ScaleBFM</th><td>A3</td><td>69.74</td><td>70.65</td><td>Pose</td><td>51.28</td><td><strong>0.00</strong></td><td>48.44</td></tr>
-<tr class="ours"><th scope="row">RingCraft (Seam Adapter)</th><td>A3</td><td>71.91</td><td>72.92</td><td>Pose</td><td><strong>61.54</strong></td><td><strong>0.00</strong></td><td>—</td></tr>
+<thead><tr><th scope="col" rowspan="2">Controller</th><th scope="col" rowspan="2">Model</th><th scope="col">Diversity</th><th scope="col">Robustness</th><th scope="colgroup" colspan="3">Deployability</th></tr>
+<tr><th scope="col">D ↑</th><th scope="col">R ↑</th><th scope="col">Sensing</th><th scope="col">P ↑</th><th scope="col">F (%) ↓</th></tr></thead><tbody><tr class="part"><th colspan="7" scope="rowgroup"><div><span>A</span>Cross-paradigm comparison · RQ1<small>Which controllers combine diverse strikes with stable physical execution?</small></div></th></tr>
+<tr><th scope="row">NCP</th><td>Avatar</td><td>80.40</td><td>66.01</td><td>Full state <b class="priv">×</b>, force <b class="priv">×</b></td><td>n.a.</td><td>4.38</td></tr>
+<tr><th scope="row">SMPLOlympics/<wbr>PULSE</th><td>Avatar</td><td>53.76</td><td>23.45</td><td>Full state <b class="priv">×</b>, force <b class="priv">×</b></td><td>n.a.</td><td>16.25</td></tr>
+<tr><th scope="row">GGSD</th><td>G1-23</td><td>80.34</td><td>47.98</td><td>Full state <b class="priv">×</b>, clock, score</td><td>10.43</td><td>26.56</td></tr>
+<tr><th scope="row">HoloBoxing</th><td>G1-29</td><td><strong>84.50</strong></td><td><strong>75.78</strong></td><td>Pose, velocity <b class="priv">×</b>, clock, score</td><td>26.88</td><td>14.38</td></tr>
+<tr><th scope="row">RoboStriker</th><td>G1-29</td><td>45.03</td><td>36.77</td><td>Pose</td><td>65.79</td><td>49.06</td></tr>
+<tr class="ours"><th scope="row">RingCraft</th><td>G1-29</td><td>84.06</td><td>61.97</td><td>Pose</td><td><strong>79.44</strong></td><td><strong>0.31</strong></td></tr>
+</tbody><tbody><tr class="part"><th colspan="7" scope="rowgroup"><div><span>B</span>Action space on A3 · RQ2<small>Compare latent actions with semantic motions on the same robot, motion library and arena.</small></div></th></tr>
+<tr><th scope="row">AMP-Latent</th><td>A3</td><td>59.07</td><td>56.15</td><td>Pose</td><td>28.34</td><td>32.81</td></tr>
+<tr class="ours"><th scope="row">RingCraft</th><td>A3</td><td><strong>71.91</strong></td><td><strong>72.92</strong></td><td>Pose</td><td><strong>61.54</strong></td><td><strong>0.00</strong></td></tr>
+</tbody><tbody><tr class="part"><th colspan="7" scope="rowgroup"><div><span>C</span>Low-level tracker on A3 · RQ3<small>The high-level RingCraft policy stays fixed. The ScaleBFM row omits the Seam Adapter.</small></div></th></tr>
+<tr><th scope="row">RingCraft w/ SuperMimic</th><td>A3</td><td><strong>73.41</strong></td><td><strong>76.80</strong></td><td>Pose</td><td>41.00</td><td>0.94</td></tr>
+<tr><th scope="row">RingCraft w/ ScaleBFM</th><td>A3</td><td>69.74</td><td>70.65</td><td>Pose</td><td>51.28</td><td><strong>0.00</strong></td></tr>
+<tr class="ours"><th scope="row">RingCraft</th><td>A3</td><td>71.91</td><td>72.92</td><td>Pose</td><td><strong>61.54</strong></td><td><strong>0.00</strong></td></tr>
 </tbody></table></div>
 <div class="key" id="tableLegend"><span>RingCraft reference</span><b>Best in group</b><span>↑ Higher is better</span><span>↓ Lower is better</span></div>
 <p class="note">D measures strike diversity, R robustness, P physical deployability and F fall rate. Pose includes onboard proprioception and external pose tracking. P does not apply to avatars.</p>
-<p class="note">Table III · Direct Win excludes draws. Each pairing uses 64 bouts. In A, the opponent is RingCraft on G1-29, including for GGSD on G1-23. In B and C, the opponent is RingCraft with the Seam Adapter on A3. A dash marks an unreported or reference value.</p>
-<p class="note">On A3, SuperMimic leads the tracker comparison in diversity and robustness. The Seam Adapter scores highest on physical deployability. Both the Seam Adapter and ScaleBFM finish with zero falls.</p>
-<div class="downloads"><a href="results.csv?v=fit1" download>Full table ↓</a><a href="bouts.csv?v=fit1" download>384 direct bouts ↓</a><a href="conditions.csv" download>9 systems · 45 matchups ↓</a><a href="seats.csv" download>7 systems · 2,240 seats ↓</a><a href="#cases">Explore falls by opponent →</a></div><br>
-<details id="smoothness"><summary>Table IV · Closed-loop smoothness and tracking error</summary>
+<p class="note">Table IV · <b class="priv">×</b> marks observations that are difficult to obtain reliably on hardware. P = 50 corresponds to a normalized physical burden of 1. Compare numerical P scores within the same robot. The highlighted rows use the full RingCraft controller with the Seam Adapter.</p>
+<p class="note">In B, AMP-Latent uses a 32-dimensional latent action, a two-frame tracker, a warm start and auxiliary balance regularization. RingCraft learns semantic motion selection from scratch. In C, SuperMimic leads the tracker comparison in diversity and robustness. The Seam Adapter scores highest on physical deployability. Both the Seam Adapter and ScaleBFM finish with zero falls.</p>
+<div class="compare" id="tradeoff"><h3>Fig. 5 · Wins and joint oscillation on A3</h3>
+<p class="note">Direct bouts measure wins against full RingCraft. The benchmark measures sustained joint oscillation across 320 seats per controller. Both tracker variants use the same high-level RingCraft policy.</p><div class="cvcols"><div><h4>Direct win rate (%)</h4><div class="cvrow"><span>RingCraft</span><meter min="0" max="100" value="50" aria-label="RingCraft Direct win rate (%)"></meter><b>50%*</b></div><div class="cvrow"><span>ScaleBFM</span><meter min="0" max="100" value="48.44" aria-label="ScaleBFM Direct win rate (%)"></meter><b>48.44%</b></div><div class="cvrow"><span>SuperMimic</span><meter min="0" max="100" value="70.31" aria-label="SuperMimic Direct win rate (%)"></meter><b>70.31%</b></div><div class="cvrow"><span>AMP-Latent</span><meter min="0" max="100" value="93.75" aria-label="AMP-Latent Direct win rate (%)"></meter><b>93.75%</b></div></div><div><h4>Oscillation (s per 1,000 s upright)</h4><div class="cvrow"><span>RingCraft</span><meter min="0" max="14" value="0.078" aria-label="RingCraft Oscillation (s per 1,000 s upright)"></meter><b>0.078 s</b></div><div class="cvrow"><span>ScaleBFM</span><meter min="0" max="14" value="0.401" aria-label="ScaleBFM Oscillation (s per 1,000 s upright)"></meter><b>0.401 s</b></div><div class="cvrow"><span>SuperMimic</span><meter min="0" max="14" value="4.274" aria-label="SuperMimic Oscillation (s per 1,000 s upright)"></meter><b>4.274 s</b></div><div class="cvrow"><span>AMP-Latent</span><meter min="0" max="14" value="13.113" aria-label="AMP-Latent Oscillation (s per 1,000 s upright)"></meter><b>13.113 s</b></div></div></div><p class="note">* 50% marks parity for RingCraft. Each of the other three rows uses 64 direct bouts against RingCraft on A3. The download also includes GGSD, HoloBoxing and RoboStriker against RingCraft on G1-29.</p></div>
+<div class="downloads"><a href="results.csv?v=x2v2" download>Table IV ↓</a><a href="bouts.csv?v=fit1" download>384 direct bouts ↓</a><a href="conditions.csv" download>9 systems · 45 matchups ↓</a><a href="seats.csv" download>7 systems · 2,240 seats ↓</a><a href="#cases">Explore falls by opponent →</a></div><br>
+<details id="smoothness"><summary>Table V · Closed-loop smoothness and tracking error</summary>
 <p>We hold the high-level RingCraft policy fixed on each robot. Adding the Seam Adapter to ScaleBFM reduces torque rate, loaded foot speed and sustained joint oscillation on both robots. The 13-body tracking error increases by 0.57 cm on A3 and 0.04 cm on G1-29.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Table IV, scroll horizontally to view all metrics">
+<div class="scroll" tabindex="0" role="region" aria-label="Table V, scroll horizontally to view all metrics">
 <table class="panel" aria-label="Closed-loop smoothness and tracking error">
 <thead><tr><th scope="col" rowspan="2">Tracker</th><th scope="col" rowspan="2">Robot</th><th scope="col">Torque rate</th><th scope="col">Foot speed</th><th scope="col" colspan="1" rowspan="2">Oscillation<br>share (%) ↓</th><th scope="col">Body error</th></tr>
 <tr><th scope="col">P95 (N·m/s) ↓</th><th scope="col">P95 (cm/s) ↓</th><th scope="col">Error (cm) ↓</th></tr></thead><tbody><tr><th scope="row">SuperMimic</th><td>A3</td><td>904.3</td><td>76.8</td><td>0.43</td><td>9.92</td></tr>
@@ -151,12 +157,12 @@
 <tr><th scope="row">ScaleBFM</th><td>G1-29</td><td>407.5</td><td>43.0</td><td>0.21</td><td><strong>5.81</strong></td></tr>
 <tr class="ours"><th scope="row">ScaleBFM + Seam</th><td>G1-29</td><td><strong>380.0</strong></td><td><strong>41.3</strong></td><td><strong>0.16</strong></td><td>5.85</td></tr>
 </tbody></table></div>
-<p class="note">P95 denotes the 95th percentile. Oscillation is the share of upright frames with sustained 8–24 Hz joint oscillation. On A3, the cumulative duration across 320 seats is 54.2 s for SuperMimic, 5.1 s for ScaleBFM and 1.0 s with the Seam Adapter (Fig. 5).</p></details>
+<p class="note">P95 denotes the 95th percentile. Oscillation is the share of upright frames with sustained 8–24 Hz joint oscillation. Fig. 5 expresses the same oscillation time in seconds per 1,000 s upright.</p></details>
 </section>
 <section id="cases">
 <div class="label">06 / Case studies</div>
-<h2>Latent actions and cross-opponent stability</h2>
-<p class="takeaway">Both A3 policies train through self-play. We look for signs of overfitting by changing opponents. AMP-Latent acts in a 32-dimensional latent space and covers less of the motion library than RingCraft’s semantic policy. Its fall rate is 10.94% in mirror matches and ranges from 31.25% to 51.56% against the four frozen evaluators. RingCraft records no falls in 320 seats.</p>
+<h2>Overfitting in the latent action space</h2>
+<p class="takeaway">AMP-Latent wins <b>60 of 64</b> direct bouts against RingCraft but falls in <b>33 of 64</b> bouts against Guard. Its fall rate climbs from 10.94% in mirror self-play to 51.56% against Guard. Both A3 policies train through self-play. RingCraft stays upright in all 320 evaluated seats.</p>
 <a class="supercut" href="fall-highlights.mp4?v=fit1">▶ &nbsp; Watch all three falls · 17 s</a>
 <div id="pairPicker" role="group" aria-label="Choose a controller and evaluator"></div>
 <div id="pairSummary" aria-live="polite" aria-atomic="true">
@@ -185,11 +191,11 @@
 <div class="reportHeading"><h3>Cumulative falls by opponent</h3><small>64 evaluated seats per condition</small></div>
 <div class="byTime"><label for="cutoff">Elapsed time</label><input type="range" id="cutoff" min="0" max="40" value="40" step="1"><output for="cutoff" id="elapsed">40 s</output></div>
 <div id="fallBars"></div>
-<p class="note">The denominator stays at 64 seats per condition, even after early stops. For the A3 comparison in Fig. 4, 7 of 64 mirror seats end in a fall across 32 bouts. By 25 s, AMP-Latent has fallen in 5 mirror seats and 28 seats against Guard.</p>
+<p class="note">The denominator stays at 64 seats per condition, even after early stops. For the A3 comparison in Fig. 4, 7 of 64 mirror seats end in a fall across 32 bouts. By 25 s, AMP-Latent has fallen in 5 mirror seats and 28 seats against Guard. By the end, AMP-Latent loses 32 bouts against Guard by falling. One more ends in a draw when both robots fall.</p>
 </div>
 <div class="downloads"><a href="falls.csv?v=fit1" download>Fall rates by opponent ↓</a><a href="fall-seats.csv?v=fit1" download>640 evaluation seats ↓</a><a href="examples.csv?v=fit1" download>Replay details ↓</a></div>
 <div class="coverage"><h3>How much of the motion library do the A3 policies use?</h3>
-<p class="note">Fig. 4 and Appendix Table XI · Coverage counts reference windows with a nearby executed motion across all bout phases, including guard, footwork and recovery. Strike diversity D compares active-hand paths. Compare policies within each encoder.</p>
+<p class="note">Fig. 4 and Appendix Table XII · Coverage counts reference windows with a nearby executed motion across all bout phases, including guard, footwork and recovery. Strike diversity D compares active-hand paths. Compare policies within each encoder.</p>
 <div class="cvcols"><div><h4>AMP-Latent encoder · Stage-2</h4><div class="cvrow"><span>RingCraft</span><meter min="0" max="100" value="73.8" aria-label="RingCraft coverage"></meter><b>73.80%</b></div><div class="cvrow"><span>AMP-Latent</span><meter min="0" max="100" value="54.025" aria-label="AMP-Latent coverage"></meter><b>54.03%</b></div></div><div><h4>RingCraft encoder · ScaleBFM</h4><div class="cvrow"><span>RingCraft</span><meter min="0" max="100" value="21.015" aria-label="RingCraft coverage"></meter><b>21.02%</b></div><div class="cvrow"><span>AMP-Latent</span><meter min="0" max="100" value="7.21" aria-label="AMP-Latent coverage"></meter><b>7.21%</b></div></div></div>
 <p class="note">We sample six-frame windows up to the first fall or bout end. Each value averages five paired draws of 4,000 windows per distribution. Each reference radius uses the fifth-nearest neighbor outside the source clip and its mirror.</p>
 <div class="downloads"><a href="coverage.csv" download>Motion coverage ↓</a><a href="coverage-draws.csv" download>Paired draws ↓</a></div></div>
@@ -199,7 +205,7 @@
 <div class="label">07 / Controller</div><h2>RingCraft</h2>
 <p>RingCraft updates heading at 10 Hz. On the same schedule it checks whether the robot is ready to choose its next skill. Only a punch requires a 3D wrist target. The motion matcher gives extra weight to leg pose to preserve the current stance.</p>
 <p>A frozen ScaleBFM tracker runs at 50 Hz. The Seam Adapter acts around clip transitions. We train the A3 and G1-29 high-level policies separately through self-play without auxiliary balance regularization.</p>
-<p class="note">The 40-second hardware bout in Fig. 6 demonstrates zero-shot transfer. The hardware trials and simulation results use different policy checkpoints. The simulation fall rates in Table III exclude hardware trials.</p>
+<p class="note">The 40-second hardware bout in Fig. 6 demonstrates zero-shot transfer. The hardware trials and simulation results use different policy checkpoints. The simulation fall rates in Table IV exclude hardware trials.</p>
 </section>
 </main>
 <footer><strong>RingSide</strong>Anonymous supplementary material<a href="#top">Back to top ↑</a></footer>
